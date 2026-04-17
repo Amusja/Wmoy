@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WMOY — футболки с принтами</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://i.pinimg.com/736x/b8/f0/32/b8f032889d2fcc4f24561a94f53fd453.jpg" rel="stylesheet">
+  
+
+  <style>
+    :root {
+      /* WMOY palette (black + red) */
+      --mw-bg: #0b0b0d;         /* page background */
+      --mw-card: #121216;       /* card background */
+      --mw-border: #23232a;     /* borders */
+      --mw-text: #f3f3f5;       /* main text */
+      --mw-muted: #b6b6c0;      /* muted text */
+      --mw-dark: #000000;       /* deepest black */
+      --mw-accent: #ff1f3d;     /* red accent */
+      --mw-accent-2: #b30019;   /* darker red */
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 20% 10%, rgba(255,31,61,.18), transparent 60%),
+                  radial-gradient(900px 500px at 85% 30%, rgba(255,31,61,.10), transparent 55%),
+                  var(--mw-bg);
+      color: var(--mw-text);
+    }
+
+    .font-serif { font-family: 'Playfair Display', Georgia, 'Times New Roman', serif; }
+
+    /* Disable animations/transitions globally (per request) */
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .collapsing, .fade { transition: none !important; }
+
+    section[id] { scroll-margin-top: 96px; }
+
+    .navbar-glass {
+      background: rgba(10, 10, 12, 0.85);
+      border-bottom: 1px solid var(--mw-border);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-mw {
+      --bs-btn-color: #fff;
+      --bs-btn-bg: var(--mw-accent);
+      --bs-btn-border-color: var(--mw-accent);
+      --bs-btn-hover-color: #fff;
+      --bs-btn-hover-bg: #e31732;
+      --bs-btn-hover-border-color: #e31732;
+      --bs-btn-active-bg: #e31732;
+      --bs-btn-active-border-color: #e31732;
+      --bs-btn-focus-shadow-rgb: 255, 31, 61;
+      font-weight: 800;
+    }
+
+    .btn-outline-mw {
+      --bs-btn-color: var(--mw-text);
+      --bs-btn-border-color: rgba(255,255,255,.55);
+      --bs-btn-hover-color: #fff;
+      --bs-btn-hover-bg: rgba(255,31,61,.12);
+      --bs-btn-hover-border-color: var(--mw-accent);
+      --bs-btn-active-color: #fff;
+      --bs-btn-active-bg: rgba(255,31,61,.12);
+      --bs-btn-active-border-color: var(--mw-accent);
+      font-weight: 700;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      border: 1px solid var(--mw-border);
+      background: rgba(255,255,255,.06);
+      padding: .35rem .8rem;
+      border-radius: 999px;
+      font-size: .85rem;
+      font-weight: 700;
+      color: var(--mw-text);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .hero-wrap {
+  border-radius: 2rem;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(120,20,30,.95) 0%,
+      rgba(60,10,15,.85) 40%,
+      rgba(0,0,0,.70) 65%,
+      rgba(0,0,0,.85) 100%
+    ),
+    url("https://i.pinimg.com/736x/b8/f0/32/b8f032889d2fcc4f24561a94f53fd453.jpg");
+  background-size: cover;
+  background-position: right center;
+  border: 1px solid var(--mw-border);
+  box-shadow: 0 1.25rem 3rem rgba(0,0,0,.45);
+}
+
+
+    .hero-img {
+      border-radius: 1.75rem;
+      overflow: hidden;
+      box-shadow: 0 .75rem 2rem rgba(0,0,0,.45);
+      border: 1px solid rgba(255,255,255,.08);
+    }
+
+    .card-soft {
+      border: 1px solid var(--mw-border);
+      background: var(--mw-card);
+      border-radius: 1.25rem;
+    }
+
+    .text-muted-mw { color: var(--mw-muted) !important; }
+
+    .price-badge {
+      font-weight: 900;
+      background: rgba(255,31,61,.18);
+      color: #fff;
+      border: 1px solid rgba(255,31,61,.35);
+      padding: .2rem .6rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .mw-dark {
+      background: #050506;
+      color: white;
+      border-top: 1px solid var(--mw-border);
+    }
+
+    .mw-link {
+      color: rgba(255,255,255,.70);
+      text-decoration: none;
+    }
+    .mw-link:hover { color: rgba(255,255,255,.95); }
+
+    .divider {
+      height: 1px;
+      background: rgba(255,255,255,.10);
+    }
+
+    /* Make white sections fit dark theme */
+    .section-surface {
+      background: rgba(255,255,255,.03);
+      border-top: 1px solid var(--mw-border);
+      border-bottom: 1px solid var(--mw-border);
+    }
+
+    /* Accordion dark */
+    .accordion-item {
+      background: var(--mw-card) !important;
+      border: 1px solid var(--mw-border) !important;
+      border-radius: 1.25rem !important;
+      overflow: hidden;
+    }
+    .accordion-button {
+      background: rgba(255,255,255,.03) !important;
+      color: var(--mw-text) !important;
+      box-shadow: none !important;
+    }
+    .accordion-button:not(.collapsed) {
+      background: rgba(255,31,61,.10) !important;
+      color: #fff !important;
+    }
+    .accordion-body { color: var(--mw-muted) !important; }
+
+    /* Form controls dark */
+    .form-control, .form-select, textarea {
+      background: rgba(255,255,255,.04) !important;
+      color: var(--mw-text) !important;
+      border: 1px solid var(--mw-border) !important;
+    }
+    .form-control::placeholder, textarea::placeholder { color: rgba(255,255,255,.45) !important; }
+    .form-control:focus, .form-select:focus, textarea:focus {
+      border-color: rgba(255,31,61,.55) !important;
+      box-shadow: 0 0 0 .25rem rgba(255,31,61,.15) !important;
+    }
+
+    .badge.text-bg-light.border {
+      background: rgba(255,255,255,.05) !important;
+      color: var(--mw-text) !important;
+      border-color: var(--mw-border) !important;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg fixed-top navbar-glass">
+    <div class="container py-2">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#hero" style="color:var(--mw-text)">
+        <span class="d-inline-flex align-items-center justify-content-center rounded-3"
+              style="width:40px;height:40px;background:#000;color:var(--mw-accent);border:1px solid rgba(255,255,255,.12);">
+          <i class="bi bi-lightning-charge-fill"></i>
+        </span>
+        <span class="font-serif fs-4">WMOY</span>
+      </a>
+
+      <button class="navbar-toggler" style="border-color:var(--mw-border)" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link fw-medium" style="color:var(--mw-text)" href="#about">О бренде</a></li>
+          <li class="nav-item"><a class="nav-link fw-medium" style="color:var(--mw-text)" href="#catalog">Каталог</a></li>
+          <li class="nav-item"><a class="nav-link fw-medium" style="color:var(--mw-text)" href="#how">Как заказать</a></li>
+          <li class="nav-item"><a class="nav-link fw-medium" style="color:var(--mw-text)" href="#faq">FAQ</a></li>
+          <li class="nav-item mt-2 mt-lg-0 ms-lg-2">
+            <a class="btn btn-mw rounded-4 px-4" href="#order">Оформить заказ</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero" class="py-5" style="padding-top: 7.5rem !important;">
+    <div class="container">
+      <div class="hero-wrap p-4 p-lg-5">
+        <div class="row align-items-center g-5">
+          <div class="col-12 col-lg-6 text-center text-lg-start">
+            <span class="pill mb-3"><i class="bi bi-stars"></i> Футболки с принтами</span>
+
+            <h1 class="display-4 fw-bold font-serif lh-sm mb-3" style="color:var(--mw-text)">
+              WMOY —<br>
+              <span class="fst-italic" style="color:rgba(255,255,255,.85)">носишь мем —</span>
+              <span style="color:rgba(255,255,255,.85)">живёшь легче</span>
+            </h1>
+
+            <p class="fs-5 fw-light mb-4" style="color:rgba(255,255,255,.70)">
+              Готовые дизайны, кастомные надписи и картинки. Плотная ткань, аккуратная печать, честные сроки.
+            </p>
+
+            <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center justify-content-lg-start">
+              <a class="btn btn-mw btn-lg rounded-4 px-4" href="#catalog">Смотреть футболки</a>
+              <a class="btn btn-outline-mw btn-lg rounded-4 px-4" href="#order">Сделать свой принт</a>
+            </div>
+
+            <div class="mt-4 d-flex flex-wrap gap-2 justify-content-center justify-content-lg-start">
+              <span class="pill"><i class="bi bi-truck"></i> Доставка по Эстонии</span>
+              <span class="pill"><i class="bi bi-shield-check"></i> Проверка макета</span>
+              <span class="pill"><i class="bi bi-heart"></i> Подарочная упаковка</span>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-6">
+            <div class="hero-img">
+              <img
+                src="https://i.pinimg.com/736x/b8/f0/32/b8f032889d2fcc4f24561a94f53fd453.jpg"
+                class="img-fluid w-100"
+                alt="WMOY t-shirts"
+                style="aspect-ratio: 1 / 1; object-fit: cover;">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="py-5 section-surface">
+    <div class="container py-3">
+      <div class="row align-items-center g-5">
+        <div class="col-12 col-lg-6 order-2 order-lg-1">
+          <div class="card-soft p-4 p-lg-5">
+            <h2 class="h1 font-serif fw-bold mb-3">Что такое WMOY</h2>
+            <p class="text-muted-mw fs-5 fw-light mb-3">
+              Это бренд футболок с понятным вайбом: смело, смешно, иногда чуть дерзко — но всегда носибельно.
+            </p>
+            <ul class="mb-0 text-muted-mw">
+              <li class="mb-2"><strong style="color:#fff">Наш ассортимент</strong> — готовые принты (быстро и просто).</li>
+              <li class="mb-2"><strong style="color:#fff">Твой личный принт</strong> — надпись или картинка (мы поможем оформить).</li>
+              <li class="mb-2"><strong style="color:#fff">Эксклюзив</strong> — партия из 10 штук для команды/ивента/мерча.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6 order-1 order-lg-2">
+          <img
+            src="/var/folders/b0/r4m00b4s4t7dw42vst930k2w0000gn/T/ru.keepcoder.Telegram/telegram-cloud-photo-size-4-6021814423154002824-y.jpg"
+            class="img-fluid rounded-4 shadow-sm"
+            alt="Printing / apparel"
+            style="aspect-ratio: 4 / 3; object-fit: cover; border:1px solid rgba(255,255,255,.10);">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATALOG (6 ячеек) -->
+  <section id="catalog" class="py-5">
+    <div class="container py-3">
+      <div class="text-center mb-4">
+        <h2 class="h1 font-serif fw-bold mb-2">Каталог</h2>
+        <p class="text-muted-mw fw-light mb-0">
+          
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <!-- 1: Классический мем -->
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 shadow-sm card-soft overflow-hidden">
+            <img src="https://i.pinimg.com/736x/27/34/b9/2734b9b889df6ebda885d1656e21f42e.jpg"
+                 class="card-img-top" alt="Классический мем"
+                 style="aspect-ratio: 4 / 3; object-fit: cover;">
+            <div class="card-body p-4">
+              <div class="d-flex justify-content-between align-items-baseline gap-3 mb-2">
+                <h3 class="h5 mb-0 fw-bold font-serif">Классический мем</h3>
+                <span class="price-badge">27 €</span>
+              </div>
+              <p class="mb-3 text-muted-mw small">Готовый принт из ассортимента. Печать стойкая.</p>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="badge text-bg-light border">S–XL</span>
+                <span class="badge text-bg-light border">Unisex</span>
+                <span class="badge text-bg-light border">100% cotton*</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2: Твой принт (надпись) -->
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 shadow-sm card-soft overflow-hidden">
+            <img src="https://i.pinimg.com/736x/5e/bd/b2/5ebdb2c730e340b37ff1d0a723c1448a.jpg"
+                 class="card-img-top" alt="Твой принт — надпись"
+                 style="aspect-ratio: 4 / 3; object-fit: cover;">
+            <div class="card-body p-4">
+              <div class="d-flex justify-content-between align-items-baseline gap-3 mb-2">
+                <h3 class="h5 mb-0 fw-bold font-serif">Твой принт (надпись)</h3>
+                <span class="price-badge">29 €</span>
+              </div>
+              <p class="mb-3 text-muted-mw small">Любая фраза. Поможем подобрать шрифт и расположение.</p>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="badge text-bg-light border">1–2 дня макет</span>
+                <span class="badge text-bg-light border">Печать DTF*</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3: Твой принт (картинка) -->
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 shadow-sm card-soft overflow-hidden">
+            <img src="https://i.pinimg.com/1200x/b7/b1/a1/b7b1a1fb5f64a4800d5e3e2c908f118c.jpg"
+                 class="card-img-top" alt="Твой принт — картинка"
+                 style="aspect-ratio: 4 / 3; object-fit: cover;">
+            <div class="card-body p-4">
+              <div class="d-flex justify-content-between align-items-baseline gap-3 mb-2">
+                <h3 class="h5 mb-0 fw-bold font-serif">Твой принт (картинка)</h3>
+                <span class="price-badge">34 €</span>
+              </div>
+              <p class="mb-3 text-muted-mw small">Картинка/мем/логотип. Проверим качество и подготовим к печати.</p>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="badge text-bg-light border">PNG/SVG</span>
+                <span class="badge text-bg-light border">Цветная печать</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4: Эксклюзив -->
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 shadow-sm card-soft overflow-hidden">
+            <img src="https://i.pinimg.com/736x/b8/f0/32/b8f032889d2fcc4f24561a94f53fd453.jpg"
+                 class="card-img-top" alt="Эксклюзив партия"
+                 style="aspect-ratio: 4 / 3; object-fit: cover;">
+            <div class="card-body p-4">
+              <div class="d-flex justify-content-between align-items-baseline gap-3 mb-2">
+                <h3 class="h5 mb-0 fw-bold font-serif">Эксклюзив (10 шт.)</h3>
+                <span class="price-badge">40 € / шт</span>
+              </div>
+              <p class="mb-3 text-muted-mw small">Экслюзивная партия</p>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="badge text-bg-light border">Эксклюзив</span>
+                <span class="badge text-bg-light border">Редкий прин</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5: покупка оптом -->
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 shadow-sm card-soft overflow-hidden">
+            <img src="https://i.pinimg.com/736x/a5/78/b1/a578b116b99dcbf0f092fb51e50b5b4a.jpg"
+                 class="card-img-top" alt="покупка оптом"
+                 style="aspect-ratio: 4 / 3; object-fit: cover;">
+            <div class="card-body p-4">
+              <div class="d-flex justify-content-between align-items-baseline gap-3 mb-2">
+                <h3 class="h5 mb-0 fw-bold font-serif">Покупка оптом</h3>
+                <span class="price-badge">? €</span>
+              </div>
+              <p class="mb-3 text-muted-mw small">Мерч для команды/ивента. Единый стиль + размеры. </p>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="badge text-bg-light border">Дизайн-сет</span>
+                <span class="badge text-bg-light border">Скидка на объем</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6: Подарочная упаковка -->
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 shadow-sm card-soft overflow-hidden">
+            <img src="https://i.pinimg.com/736x/85/ae/5a/85ae5aad8403a4aaf010693984ee8676.jpg"
+                 class="card-img-top" alt="Подарочная упаковка"
+                 style="aspect-ratio: 4 / 3; object-fit: cover;">
+            <div class="card-body p-4">
+              <div class="d-flex justify-content-between align-items-baseline gap-3 mb-2">
+                <h3 class="h5 mb-0 fw-bold font-serif">Подарочная упаковка</h3>
+                <span class="price-badge">—</span>
+              </div>
+              <p class="mb-3 text-muted-mw small">Если это подарок — сделаем красиво (бирка/открытка)..</p>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="badge text-bg-light border">Открытка</span>
+                <span class="badge text-bg-light border">Крафт</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4 text-center small text-muted-mw">
+       
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" class="py-5 section-surface">
+    <div class="container py-3">
+      <div class="text-center mb-4">
+        <h2 class="h1 font-serif fw-bold mb-2">Как заказать</h2>
+        <p class="text-muted-mw fw-light mb-0">Простой процесс без лишней нервотрёпки</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-12 col-md-4">
+          <div class="h-100 p-4 card-soft">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="d-inline-flex align-items-center justify-content-center rounded-3"
+                    style="width:44px;height:44px;background:rgba(255,31,61,.18);border:1px solid rgba(255,31,61,.35);">
+                <i class="bi bi-chat-dots-fill"></i>
+              </span>
+              <h3 class="h5 mb-0 fw-bold">1) Напиши нам</h3>
+            </div>
+            <p class="mb-0 text-muted-mw">Выбираешь готовый принт или кидаешь свою идею/картинку.</p>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <div class="h-100 p-4 card-soft">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="d-inline-flex align-items-center justify-content-center rounded-3"
+                    style="width:44px;height:44px;background:rgba(255,31,61,.18);border:1px solid rgba(255,31,61,.35);">
+                <i class="bi bi-check2-circle"></i>
+              </span>
+              <h3 class="h5 mb-0 fw-bold">2) Утверждаем макет</h3>
+            </div>
+            <p class="mb-0 text-muted-mw">Мы присылаем превью: размер, место принта, цвета.</p>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <div class="h-100 p-4 card-soft">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="d-inline-flex align-items-center justify-content-center rounded-3"
+                    style="width:44px;height:44px;background:rgba(255,31,61,.18);border:1px solid rgba(255,31,61,.35);">
+                <i class="bi bi-truck"></i>
+              </span>
+              <h3 class="h5 mb-0 fw-bold">3) Печать и доставка</h3>
+            </div>
+            <p class="mb-0 text-muted-mw">Делаем, упаковываем и отправляем. При заказе от 55€ — доставка бесплатна.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-5">
+    <div class="container py-3" style="max-width: 980px;">
+      <div class="text-center mb-4">
+        <h2 class="h1 font-serif fw-bold mb-2">FAQ</h2>
+        <p class="text-muted-mw fw-light mb-0">Самые частые вопросы</p>
+      </div>
+
+      <div class="accordion" id="faqAcc">
+        <div class="accordion-item mb-3">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#f1">
+              Какие размеры доступны?
+            </button>
+          </h2>
+          <div id="f1" class="accordion-collapse collapse" data-bs-parent="#faqAcc">
+            <div class="accordion-body">
+              Обычно S–XL (можем расширить по запросу). Для партий 10+ соберём размерную сетку под команду.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item mb-3">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#f2">
+              Можно ли напечатать мой мем/картинку?
+            </button>
+          </h2>
+          <div id="f2" class="accordion-collapse collapse" data-bs-parent="#faqAcc">
+            <div class="accordion-body">
+              Да. Лучше всего PNG/SVG. Если качество слабое — скажем честно и предложим вариант.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item mb-3">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#f3">
+              Как ухаживать за футболкой?
+            </button>
+          </h2>
+          <div id="f3" class="accordion-collapse collapse" data-bs-parent="#faqAcc">
+            <div class="accordion-body">
+              Стирать наизнанку, 30°C, без агрессивной сушки/утюга по принту.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#f4">
+              Где вы находитесь и куда доставляете?
+            </button>
+          </h2>
+          <div id="f4" class="accordion-collapse collapse" data-bs-parent="#faqAcc">
+            <div class="accordion-body">
+              Эстония. Доставка по стране. Если нужно за рубеж — обсудим отдельно.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDER -->
+  <section id="order" class="py-5 section-surface">
+    <div class="container py-4" style="max-width: 860px;">
+      <div class="text-center mb-4">
+        <h2 class="h1 font-serif fw-bold mb-2">Оформить заказ</h2>
+        <p class="text-muted-mw fw-light mb-0">Оставь заявку — мы уточним детали и пришлём макет.</p>
+      </div>
+
+      <div id="orderSuccess" class="d-none card-soft p-4 text-center">
+        <h3 class="h2 font-serif fw-bold mb-2">Готово!</h3>
+        <p class="mb-0 text-muted-mw">Заявка отправлена. Мы скоро свяжемся с вами.</p>
+      </div>
+
+      <form id="orderForm" class="mt-4">
+        <div class="row g-3">
+          <div class="col-12 col-md-6">
+            <label class="form-label small text-uppercase fw-semibold text-muted-mw" for="name">Имя</label>
+            <input id="name" name="name" type="text" class="form-control form-control-lg rounded-4" placeholder="Алина" required>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <label class="form-label small text-uppercase fw-semibold text-muted-mw" for="contact">Контакт</label>
+            <input id="contact" name="contact" type="text" class="form-control form-control-lg rounded-4" placeholder="Телефон или Instagram @" required>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <label class="form-label small text-uppercase fw-semibold text-muted-mw" for="type">Тип</label>
+            <select id="type" name="type" class="form-select form-select-lg rounded-4" required>
+              <option value="assortment">Классический мем — 27 €</option>
+              <option value="text">Твой принт (надпись) — 29 €</option>
+              <option value="image">Твой принт (картинка) — 34 €</option>
+              <option value="exclusive">Эксклюзив (10 шт.) — 40 € / шт</option>
+              <option value="gift">Подарочная упаковка</option>
+            </select>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <label class="form-label small text-uppercase fw-semibold text-muted-mw" for="size">Размер</label>
+            <select id="size" name="size" class="form-select form-select-lg rounded-4" required>
+              <option value="S">S</option>
+              <option value="M">M</option>
+              <option value="L">L</option>
+              <option value="XL">XL</option>
+              <option value="multi">Несколько размеров (для партии)</option>
+            </select>
+          </div>
+
+          <div class="col-12">
+            <label class="form-label small text-uppercase fw-semibold text-muted-mw" for="details">Пожелания</label>
+            <textarea id="details" name="details" class="form-control form-control-lg rounded-4" rows="4"
+              placeholder="Цвет футболки, текст/ссылка на картинку, где печать (грудь/спина), количество и т.д."></textarea>
+          </div>
+
+          <form action="mailto:yourmail@gmail.com" method="post" enctype="text/plain">
+  <div class="col-12 pt-2">
+    <button type="submit" class="btn btn-mw btn-lg w-100 rounded-4 py-3">
+      Отправить заявку
+    </button>
+    <div class="small text-muted-mw mt-2 text-center">
+      Доставка при заказе от 55€ — бесплатная.
+    </div>
+  </div>
+</form>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="mw-dark pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4 mb-4">
+        <div class="col-12 col-md-4">
+          <h3 class="h2 font-serif fw-bold mb-3" style="color:var(--mw-accent)">WMOY</h3>
+          <p class="mb-3" style="color:rgba(255,255,255,.70)">
+            Футболки с принтами, которые хочется носить. Готовые и кастомные дизайны.
+          </p>
+          <div class="d-flex gap-3">
+            <a class="mw-link" href="https://www.instagram.com/wmoy_wear_meme?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" aria-label="Instagram"><i class="bi bi-instagram fs-5"></i></a>
+            <a class="mw-link" href="#" aria-label="TikTok"><i class="bi bi-tiktok fs-5"></i></a>
+            <a class="mw-link" href="#" aria-label="Telegram"><i class="bi bi-telegram fs-5"></i></a>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <h4 class="h6 fw-bold text-uppercase mb-3" style="letter-spacing:.08em;color:rgba(255,255,255,.9);">Контакты</h4>
+          <div class="d-flex gap-3 mb-2">
+            <i class="bi bi-geo-alt mt-1" style="color:rgba(255,255,255,.7)"></i>
+            <div style="color:rgba(255,255,255,.75)">Tallinn, Estonia</div>
+          </div>
+          <div class="d-flex gap-3 mb-2">
+            <i class="bi bi-envelope" style="color:rgba(255,255,255,.7)"></i>
+            <div style="color:rgba(255,255,255,.75)">hello@wmoy.ee</div>
+          </div>
+          <div class="d-flex gap-3">
+            <i class="bi bi-telephone" style="color:rgba(255,255,255,.7)"></i>
+            <div style="color:rgba(255,255,255,.75)">+372 ...</div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <h4 class="h6 fw-bold text-uppercase mb-3" style="letter-spacing:.08em;color:rgba(255,255,255,.9);">Условия</h4>
+          <div class="divider mb-2"></div>
+          <div class="d-flex justify-content-between py-2 border-bottom border-white border-opacity-10" style="color:rgba(255,255,255,.75)">
+            <span>Доставка</span><span>от 55€ — бесплатно</span>
+          </div>
+          <div class="d-flex justify-content-between py-2 border-bottom border-white border-opacity-10" style="color:rgba(255,255,255,.75)">
+            <span>Партии</span><span>10+ шт</span>
+          </div>
+          <div class="d-flex justify-content-between py-2" style="color:rgba(255,255,255,.75)">
+            <span>Кастом</span><span>надпись/картинка</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="pt-3 text-center small" style="color:rgba(255,255,255,.55)">
+        &copy; <span id="year"></span> WMOY. Все права защищены.
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Simple "success" flow (no animations)
+    (function () {
+      const form = document.getElementById('orderForm');
+      const success = document.getElementById('orderSuccess');
+      if (!form || !success) return;
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        success.classList.remove('d-none');
+        form.classList.add('d-none');
+
+        window.setTimeout(function () {
+          success.classList.add('d-none');
+          form.classList.remove('d-none');
+          form.reset();
+        }, 5000);
+      });
+    })();
+
+    // Close navbar on link click (mobile)
+    (function () {
+      const nav = document.getElementById('navMain');
+      if (!nav) return;
+
+      nav.querySelectorAll('a.nav-link, a.btn').forEach(function (a) {
+        a.addEventListener('click', function () {
+          const isShown = nav.classList.contains('show');
+          if (isShown) {
+            const bsCollapse = bootstrap.Collapse.getOrCreateInstance(nav);
+            bsCollapse.hide();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
